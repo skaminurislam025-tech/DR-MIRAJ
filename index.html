@@ -46,6 +46,12 @@ footer{margin-top:40px;padding:22px 0 28px;border-top:1px solid var(--line);colo
 .dock .btn{flex:1;min-height:46px;padding:0 10px}
 @media(min-width:720px){.dock{display:none}}
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b6b6b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>[hidden]{display:none!important}#inst{background:transparent;color:var(--brand);cursor:pointer}</style>
 </head>
 <body>
 <header class="hero">
@@ -57,6 +63,7 @@ footer{margin-top:40px;padding:22px 0 28px;border-top:1px solid var(--line);colo
 <div class="btns">
 <a class="btn call" href="tel:+919153115202">ফোন করুন: ৯১৫৩১১৫২০২</a>
 <a class="btn wa" href="https://wa.me/919153115202">হোয়াটসঅ্যাপে মেসেজ</a>
+<button class="btn" type="button" id="inst" hidden>অ্যাপ ইনস্টল করুন</button>
 </div>
 </div>
 </header>
@@ -169,6 +176,15 @@ err.textContent='এই রবিবারের বুকিং পূর্ণ
 .catch(function(){err.textContent='বুকিং হয়নি। আবার চেষ্টা করুন বা ফোন করুন।';})
 .then(function(){btn.disabled=false;btn.textContent='বুকিং করুন ও সিরিয়াল নম্বর নিন';});
 });
+})();
+</script>
+<script>
+(function(){
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+var dp=null,b=document.getElementById('inst');
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(b)b.hidden=false;});
+if(b)b.addEventListener('click',function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;b.hidden=true;});});
+window.addEventListener('appinstalled',function(){if(b)b.hidden=true;});
 })();
 </script>
 </body>
